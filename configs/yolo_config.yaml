@@ -1,0 +1,19 @@
+# YOLOv8 Dataset Configuration for Road Damage Detection
+# =========================================================
+
+# Path to dataset root directory (relative to project root)
+path: ../dataset
+
+# Train, validation, and test directories (relative to path)
+train: train/images
+val: val/images
+test: test/images
+
+# Class names for road damage detection
+names:
+  0: pothole      # Holes or depressions in road surface
+  1: crack        # Linear fractures in pavement
+  2: road_damage  # General road deterioration
+
+# Number of classes
+nc: 3

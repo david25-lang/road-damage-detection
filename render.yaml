@@ -1,0 +1,30 @@
+# Render Configuration for Road Damage Detection API
+# This file tells Render how to build and deploy the application
+
+services:
+  - type: web
+    name: road-damage-detection-api
+    runtime: python
+    region: oregon  # or choose your preferred region
+    plan: free  # Use 'starter' or higher for production
+    
+    # Build settings
+    buildCommand: |
+      pip install --upgrade pip
+      pip install -r api/requirements.txt
+    
+    # Start command
+    startCommand: cd api && uvicorn main:app --host 0.0.0.0 --port $PORT
+    
+    # Environment variables
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.18
+      - key: PORT
+        generateValue: true
+    
+    # Health check
+    healthCheckPath: /health
+    
+    # Auto-deploy settings
+    autoDeploy: true
